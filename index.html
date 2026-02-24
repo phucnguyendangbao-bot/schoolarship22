@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scholarship Navigator</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --c-bg: #f8fafc;
+  --c-white: #ffffff;
+  --c-slate-900: #0f172a;
+  --c-slate-800: #1e293b;
+  --c-slate-700: #334155;
+  --c-slate-600: #475569;
+  --c-slate-500: #64748b;
+  --c-slate-400: #94a3b8;
+  --c-slate-300: #cbd5e1;
+  --c-slate-200: #e2e8f0;
+  --c-slate-100: #f1f5f9;
+  --c-slate-50: #f8fafc;
+  --c-emerald-600: #059669;
+  --c-emerald-400: #34d399;
+  --c-emerald-200: #a7f3d0;
+  --c-emerald-50: #ecfdf5;
+  --c-rose-500: #f43f5e;
+  --c-rose-200: #fecdd3;
+  --c-rose-50: #fff1f2;
+  --c-amber-900: #78350f;
+  --c-amber-200: #fde68a;
+  --c-amber-50: #fffbeb;
+  --shadow-card: 0 4px 20px rgba(15,23,42,0.08);
+  --shadow-sm: 0 1px 4px rgba(15,23,42,0.07);
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body { font-family: var(--font); background: var(--c-bg); color: var(--c-slate-900); }
+
+/* ── Header ── */
+.sn-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--c-slate-200);
+}
+.sn-header-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 12px 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+@media (min-width: 1024px) {
+  .sn-header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.sn-logo { display: flex; align-items: center; gap: 12px; }
+.sn-logo-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--c-slate-900); color: #fff;
+  display: grid; place-items: center; flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.sn-logo-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sn-logo h1 { font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+.sn-logo p { font-size: 0.75rem; color: var(--c-slate-500); margin-top: 2px; }
+.sn-header-controls { display: flex; flex-direction: column; gap: 8px; }
+@media (min-width: 640px) { .sn-header-controls { flex-direction: row; align-items: center; } }
+
+/* ── Inputs ── */
+.sn-search-wrap { position: relative; width: 100%; max-width: 320px; }
+.sn-search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--c-slate-400); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.sn-input {
+  width: 100%; border: 1px solid var(--c-slate-200); border-radius: 12px;
+  padding: 8px 12px 8px 34px; font-size: 0.875rem; outline: none;
+  background: var(--c-white); color: var(--c-slate-900); transition: border-color .15s;
+  font-family: var(--font);
+}
+.sn-input:focus { border-color: var(--c-slate-400); }
+.sn-input-plain { padding-left: 12px; }
+.sn-select {
+  border: 1px solid var(--c-slate-200); border-radius: 12px;
+  padding: 8px 12px; font-size: 0.875rem; background: var(--c-white);
+  color: var(--c-slate-900); cursor: pointer; outline: none;
+  font-family: var(--font); min-width: 180px;
+}
+
+/* ── Main ── */
+.sn-main { max-width: 1280px; margin: 0 auto; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; }
+
+/* ── Hero ── */
+.sn-hero-grid { display: grid; gap: 16px; }
+@media (min-width: 1024px) { .sn-hero-grid { grid-template-columns: 2fr 1fr; } }
+.sn-hero-card { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-card); }
+.sn-hero-inner {
+  padding: 24px;
+  background: linear-gradient(135deg, var(--c-slate-900) 0%, var(--c-slate-800) 50%, var(--c-slate-900) 100%);
+  color: #fff;
+}
+.sn-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.sn-hero-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: .12em;
+  color: #cbd5e1; margin-bottom: 8px;
+}
+.sn-hero-label svg { width: 12px; height: 12px; stroke: #cbd5e1; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sn-hero-title { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+@media (min-width: 768px) { .sn-hero-title { font-size: 1.875rem; } }
+.sn-hero-sub { margin-top: 8px; font-size: 0.875rem; color: #cbd5e1; max-width: 600px; }
+.sn-badge-dark {
+  display: inline-block; border-radius: 999px; padding: 3px 12px;
+  font-size: 0.75rem; font-weight: 500; flex-shrink: 0;
+  background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ── Profile card ── */
+.sn-profile-card {
+  background: var(--c-white); border-radius: 24px;
+  box-shadow: var(--shadow-card); padding: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.sn-profile-title { font-weight: 600; font-size: 0.9rem; color: var(--c-slate-900); }
+.sn-profile-hint { font-size: 0.75rem; color: var(--c-slate-500); }
+.sn-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sn-toggle-btn {
+  border: 1px solid var(--c-slate-200); border-radius: 8px;
+  padding: 8px; font-size: 0.75rem; cursor: pointer; background: var(--c-white);
+  color: var(--c-slate-700); transition: background .15s, color .15s, border-color .15s;
+  text-align: center; font-family: var(--font);
+}
+.sn-toggle-btn.active { background: var(--c-slate-900); color: #fff; border-color: var(--c-slate-900); }
+.sn-reset-btn {
+  width: 100%; border: 1px solid var(--c-slate-200); border-radius: 12px;
+  padding: 8px 16px; font-size: 0.875rem; background: var(--c-white);
+  color: var(--c-slate-700); cursor: pointer; transition: background .15s;
+  font-family: var(--font);
+}
+.sn-reset-btn:hover { background: var(--c-slate-50); }
+
+/* ── Tabs ── */
+.sn-tabs { display: flex; flex-direction: column; gap: 16px; }
+.sn-tab-list {
+  display: flex; gap: 4px; overflow-x: auto; padding: 4px;
+  background: var(--c-white); border: 1px solid var(--c-slate-200);
+  border-radius: 20px; scrollbar-width: none;
+}
+.sn-tab-list::-webkit-scrollbar { display: none; }
+.sn-tab-btn {
+  flex-shrink: 0; border: none; border-radius: 12px;
+  padding: 7px 14px; font-size: 0.85rem; cursor: pointer;
+  background: transparent; color: var(--c-slate-600);
+  transition: background .15s, color .15s; white-space: nowrap;
+  font-family: var(--font);
+}
+.sn-tab-btn.active { background: var(--c-slate-900); color: #fff; }
+.sn-tab-btn:hover:not(.active) { background: var(--c-slate-100); }
+
+/* ── Sector header ── */
+.sn-sector-header {
+  border-radius: 16px; padding: 16px;
+  border: 1px solid var(--c-slate-200);
+}
+.sn-sector-title { font-size: 1.25rem; font-weight: 700; color: var(--c-slate-900); }
+.sn-sector-sub { font-size: 0.875rem; color: var(--c-slate-600); margin-top: 4px; }
+
+/* ── Uni grid ── */
+.sn-uni-grid { display: grid; gap: 16px; }
+@media (min-width: 1280px) { .sn-uni-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ── Card ── */
+.sn-card {
+  background: var(--c-white); border-radius: 20px;
+  box-shadow: var(--shadow-card); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.sn-card-header { padding: 20px 20px 12px; }
+.sn-card-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.sn-card-title { font-size: 1.05rem; font-weight: 700; color: var(--c-slate-900); line-height: 1.35; }
+.sn-card-header-row svg { width: 20px; height: 20px; stroke: var(--c-slate-400); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 4px; }
+.sn-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sn-badge-sec { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 500; background: var(--c-slate-100); color: var(--c-slate-700); }
+.sn-badge-out { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 500; background: transparent; border: 1px solid var(--c-slate-300); color: var(--c-slate-600); }
+.sn-badge-ghost { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; background: var(--c-slate-100); color: var(--c-slate-700); }
+.sn-card-body { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 16px; }
+.sn-section-title {
+  font-weight: 600; font-size: 0.9rem; color: var(--c-slate-800);
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.sn-section-title svg { width: 16px; height: 16px; stroke: var(--c-slate-800); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sn-list { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.sn-list li { font-size: 0.875rem; color: var(--c-slate-600); }
+
+/* ── Eligibility ── */
+.sn-elig-box {
+  border-radius: 12px; border: 1px solid var(--c-slate-200);
+  padding: 16px; background: rgba(248,250,252,0.7);
+}
+.sn-elig-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sn-elig-label { font-weight: 600; font-size: 0.9rem; color: var(--c-slate-800); }
+.sn-elig-count { font-size: 0.8rem; color: var(--c-slate-500); }
+.sn-progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--c-slate-200); overflow: hidden; margin-bottom: 8px; }
+.sn-progress-fill { height: 100%; border-radius: 999px; background: var(--c-slate-900); transition: width .4s; }
+.sn-elig-hint { font-size: 0.72rem; color: var(--c-slate-500); margin-bottom: 16px; }
+.sn-req-grid { display: grid; gap: 12px; margin-bottom: 16px; }
+@media (min-width: 768px) { .sn-req-grid { grid-template-columns: 1fr 1fr; } }
+.sn-req-number { display: flex; flex-direction: column; gap: 4px; }
+.sn-req-number label { font-size: 0.8rem; font-weight: 500; color: var(--c-slate-700); }
+.sn-req-note { font-size: 0.7rem; color: var(--c-slate-500); }
+.sn-bool-btn {
+  width: 100%; border-radius: 12px; border: 1px solid var(--c-slate-200);
+  padding: 10px 12px; text-align: left; background: var(--c-white); cursor: pointer;
+  transition: border-color .15s, background .15s;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-family: var(--font);
+}
+.sn-bool-btn.active { border-color: var(--c-emerald-400); background: var(--c-emerald-50); }
+.sn-bool-btn:not(.active):hover { background: var(--c-slate-50); }
+.sn-bool-btn span { font-size: 0.8rem; font-weight: 500; color: var(--c-slate-700); }
+.sn-bool-btn svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sn-bool-btn.active svg { stroke: var(--c-emerald-600); }
+.sn-bool-btn:not(.active) svg { stroke: var(--c-slate-400); }
+
+/* ── Result details ── */
+.sn-result-grid { display: grid; gap: 8px; }
+@media (min-width: 640px) { .sn-result-grid { grid-template-columns: 1fr 1fr; } }
+.sn-result-item {
+  border-radius: 8px; border: 1px solid; padding: 8px 10px;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.sn-result-item.ok { border-color: var(--c-emerald-200); background: var(--c-emerald-50); }
+.sn-result-item.fail { border-color: var(--c-rose-200); background: var(--c-rose-50); }
+.sn-result-item svg { width: 16px; height: 16px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 1px; }
+.sn-result-item.ok svg { stroke: var(--c-emerald-600); }
+.sn-result-item.fail svg { stroke: var(--c-rose-500); }
+.sn-result-item span { font-size: 0.75rem; color: var(--c-slate-700); }
+
+/* ── Note box ── */
+.sn-note-box {
+  border-radius: 12px; border: 1px solid var(--c-amber-200);
+  background: var(--c-amber-50); padding: 12px; font-size: 0.875rem; color: var(--c-amber-900);
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+/* ── Upgrade ── */
+.sn-upgrade {
+  border: 1px solid var(--c-slate-200); border-radius: 20px;
+  background: var(--c-white); padding: 16px; box-shadow: var(--shadow-sm);
+}
+.sn-upgrade h3 { font-weight: 600; color: var(--c-slate-900); margin-bottom: 8px; }
+.sn-upgrade ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.sn-upgrade li { font-size: 0.875rem; color: var(--c-slate-600); }
+
+/* ── Empty ── */
+.sn-empty {
+  border: 1px dashed var(--c-slate-300); border-radius: 20px;
+  padding: 48px 32px; text-align: center; color: var(--c-slate-500);
+}
+
+/* ── Tab panel ── */
+.sn-tab-panel { display: none; flex-direction: column; gap: 16px; }
+.sn-tab-panel.active { display: flex; }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Remixed UI skin v2 — warmer coral/teal/gold palette ===== */
+:root{
+  /* Background: warm sunrise gradient */
+  --c-bg: linear-gradient(150deg,#fff7ed 0%,#fde8d8 28%,#e0f2fe 65%,#d1fae5 100%);
+  --c-white:#ffffff;
+  /* Core text tones — deep teal instead of indigo */
+  --c-slate-900:#0f3443; --c-slate-800:#134e68; --c-slate-700:#1e6e8e; --c-slate-600:#4a7f95;
+  --c-slate-500:#6a95a3; --c-slate-400:#9ab8c2; --c-slate-300:#d0e9ef; --c-slate-200:rgba(255,255,255,.68); --c-slate-100:rgba(255,255,255,.52); --c-slate-50:rgba(255,255,255,.48);
+  /* Accent: coral-orange */
+  --c-accent1:#f97316; --c-accent2:#fb923c; --c-accent3:#fdba74;
+  /* Secondary: teal */
+  --c-teal1:#0891b2; --c-teal2:#22d3ee; --c-teal3:#a5f3fc;
+  /* Status */
+  --c-emerald-600:#059669; --c-emerald-400:#34d399; --c-emerald-200:#a7f3d0; --c-emerald-50:rgba(236,253,245,.9);
+  --c-rose-500:#f43f5e; --c-rose-200:#fecdd3; --c-rose-50:rgba(255,241,242,.92);
+  --c-amber-900:#7c2d12; --c-amber-200:#fed7aa; --c-amber-50:rgba(255,247,237,.95);
+  --shadow-card:0 12px 36px rgba(15,52,67,.09); --shadow-sm:0 4px 16px rgba(15,52,67,.07);
+  --font:'Nunito',system-ui,-apple-system,sans-serif;
+  /* Gradient accent reused throughout */
+  --grad: linear-gradient(135deg,#f97316,#0891b2,#10b981);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--c-bg);background-attachment:fixed;color:var(--c-slate-900);min-height:100vh;overflow-x:hidden;}
+body::before,body::after{content:'';position:fixed;border-radius:50%;pointer-events:none;z-index:0;}
+body::before{top:-160px;left:-160px;width:500px;height:500px;background:radial-gradient(circle,rgba(249,115,22,.18),transparent 70%);animation:snFloat 10s ease-in-out infinite;}
+body::after{bottom:-120px;right:-120px;width:440px;height:440px;background:radial-gradient(circle,rgba(8,145,178,.16),transparent 70%);animation:snFloat 13s ease-in-out infinite reverse;}
+@keyframes snFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-22px)}}
+
+/* ── Tips Ticker ── */
+#tipsTicker{
+  position:relative;z-index:10;
+  background:linear-gradient(90deg,#0f3443,#134e68,#1e6e8e,#0891b2);
+  color:#fff;overflow:hidden;height:38px;display:flex;align-items:center;
+  border-bottom:2px solid rgba(249,115,22,.5);
+}
+.tips-label{
+  flex-shrink:0;padding:0 14px 0 16px;font-size:.72rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.12em;color:#fdba74;
+  display:flex;align-items:center;gap:6px;border-right:1px solid rgba(255,255,255,.2);
+  height:100%;
+}
+.tips-label svg{width:14px;height:14px;stroke:#fdba74;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.tips-track-wrap{flex:1;overflow:hidden;position:relative;height:100%;}
+.tips-track{
+  display:flex;align-items:center;height:100%;
+  white-space:nowrap;gap:0;
+  animation:tickerScroll 60s linear infinite;
+}
+.tips-track:hover{animation-play-state:paused;}
+.tip-item{
+  display:inline-flex;align-items:center;gap:8px;padding:0 32px;
+  font-size:.8rem;font-weight:600;color:rgba(255,255,255,.92);
+  flex-shrink:0;
+}
+.tip-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(249,115,22,.35);color:#fdba74;
+  font-size:.65rem;font-weight:900;flex-shrink:0;
+}
+.tip-sep{color:rgba(249,115,22,.5);font-size:1.2rem;margin:0 8px;}
+@keyframes tickerScroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+.sn-header,.sn-main{position:relative;z-index:1;}
+.sn-header{
+  background:rgba(255,255,255,.78);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.6);
+  box-shadow:0 4px 24px rgba(15,52,67,.07);
+  position:sticky;top:0;z-index:20;
+}
+.sn-header-inner{max-width:1280px;padding:12px 16px;}
+.sn-logo-icon{
+  background:var(--grad);border-radius:14px;
+  box-shadow:0 8px 24px rgba(249,115,22,.22);
+}
+.sn-logo h1{
+  font-family:'Sora',sans-serif;font-weight:700;font-size:1.08rem;letter-spacing:-.2px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sn-logo p{color:#4a7f95;font-weight:600;}
+
+.sn-search-wrap svg{stroke:#0891b2;opacity:.7;}
+.sn-input,.sn-select,.sn-input-plain{
+  background:rgba(255,255,255,.82)!important;border:1px solid rgba(8,145,178,.18)!important;
+  border-radius:14px;backdrop-filter:blur(8px);color:var(--c-slate-900);
+}
+.sn-input:focus,.sn-select:focus,.sn-input-plain:focus{
+  border-color:rgba(8,145,178,.5)!important;box-shadow:0 0 0 4px rgba(34,211,238,.15)!important;
+}
+
+.sn-main{max-width:1280px;padding:20px 16px 28px;}
+.sn-hero-grid{grid-template-columns:1.15fr .85fr;gap:18px;align-items:start;}
+@media (max-width:1023px){.sn-hero-grid{grid-template-columns:1fr;}}
+.sn-hero-card,.sn-profile-card,.sn-upgrade,.sn-sector-header,.sn-card,.sn-empty{
+  background:rgba(255,255,255,.65)!important;border:1px solid rgba(255,255,255,.75)!important;
+  backdrop-filter:blur(16px);box-shadow:var(--shadow-card)!important;
+}
+.sn-hero-card,.sn-profile-card,.sn-card,.sn-upgrade,.sn-empty{border-radius:24px!important;}
+.sn-hero-inner{padding:26px;}
+.sn-hero-card{position:relative;overflow:hidden;}
+.sn-hero-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(249,115,22,.08),transparent 55%);
+  pointer-events:none;
+}
+.sn-hero-card::after{
+  content:'🎓';position:absolute;right:22px;top:16px;font-size:54px;opacity:.1;
+  filter:drop-shadow(0 4px 10px rgba(8,145,178,.2));
+}
+.sn-hero-label{
+  background:rgba(255,255,255,.88);border:1px solid rgba(249,115,22,.4);color:#c2410c;
+  font-weight:700;border-radius:999px;padding:7px 12px;display:inline-flex;align-items:center;gap:6px;
+}
+.sn-hero-label svg{stroke:#ea580c;}
+.sn-hero-title{font-family:'Sora',sans-serif;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;color:#0f3443;}
+.sn-hero-sub{color:#4a7f95;line-height:1.7;}
+
+.sn-profile-card{padding:18px;}
+.sn-profile-title{font-family:'Sora',sans-serif;color:#0f3443;font-size:.95rem;}
+.sn-profile-hint{color:#4a7f95;font-weight:600;}
+.sn-toggle-btn{border-radius:12px;border:1px solid rgba(8,145,178,.2);background:rgba(255,255,255,.78);font-weight:700;}
+.sn-toggle-btn.active{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(249,115,22,.2);}
+.sn-reset-btn{border-radius:14px;border:1px solid rgba(8,145,178,.2);background:rgba(255,255,255,.88);font-weight:700;color:#134e68;}
+.sn-reset-btn:hover{background:#fff;transform:translateY(-1px);}
+
+.sn-tabs{gap:18px;margin-top:16px;}
+.sn-tab-list{background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(14px);border-radius:18px;padding:6px;box-shadow:var(--shadow-sm);}
+.sn-tab-btn{border-radius:12px;font-weight:700;color:#1e6e8e;padding:9px 14px;}
+.sn-tab-btn.active{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(249,115,22,.2);}
+.sn-tab-btn:hover:not(.active){background:rgba(8,145,178,.08);}
+
+.sn-sector-header{border-radius:20px;padding:18px 20px;}
+.sn-sector-title{font-family:'Sora',sans-serif;color:#0f3443;font-size:1.2rem;}
+.sn-sector-sub{color:#4a7f95;}
+
+.sn-card{transition:transform .25s ease, box-shadow .25s ease;border-radius:22px;overflow:hidden;}
+.sn-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(15,52,67,.13)!important;}
+.sn-card-header{padding:18px 18px 10px;}
+.sn-card-title{font-family:'Sora',sans-serif;color:#0f3443;font-size:1rem;}
+.sn-card-header-row svg{stroke:#22d3ee;}
+.sn-badge-sec{background:linear-gradient(135deg,rgba(249,115,22,.12),rgba(8,145,178,.10));color:#0f3443;font-weight:700;border:1px solid rgba(8,145,178,.15);}
+.sn-badge-out{background:rgba(255,255,255,.72);border:1px solid rgba(8,145,178,.2);color:#4a7f95;font-weight:700;}
+.sn-badge-ghost{background:rgba(255,255,255,.78);color:#4a7f95;border:1px solid rgba(255,255,255,.65);}
+.sn-card-body{padding:0 18px 18px;gap:14px;}
+.sn-section-title{color:#134e68;font-weight:800;}
+.sn-section-title svg{stroke:#0891b2;}
+.sn-list li{color:#4a7f95;}
+
+.sn-elig-box{border-radius:16px;border:1px solid rgba(8,145,178,.18);background:rgba(255,255,255,.68);}
+.sn-elig-label{color:#0f3443;font-weight:800;}
+.sn-elig-count,.sn-elig-hint{color:#6a95a3;}
+.sn-progress-track{height:8px;background:rgba(8,145,178,.12);}
+.sn-progress-fill{background:var(--grad)!important;}
+.sn-req-number label{color:#0891b2;font-weight:700;}
+.sn-req-note{color:#6a95a3;}
+.sn-bool-btn{border-radius:14px;border:1px solid rgba(8,145,178,.15);background:rgba(255,255,255,.82);}
+.sn-bool-btn.active{border-color:rgba(52,211,153,.55);background:rgba(236,253,245,.92);}
+.sn-bool-btn span{color:#134e68;font-weight:700;}
+
+.sn-result-item{border-radius:12px;}
+.sn-result-item.ok{background:rgba(236,253,245,.94);border-color:rgba(52,211,153,.4);}
+.sn-result-item.fail{background:rgba(255,241,242,.94);border-color:rgba(251,113,133,.35);}
+.sn-result-item span{color:#0f3443;}
+.sn-note-box{border-radius:14px;background:var(--c-amber-50)!important;border:1px solid var(--c-amber-200)!important;}
+.sn-note-box p{color:var(--c-amber-900);}
+
+.sn-upgrade h3{font-family:'Sora',sans-serif;color:#0f3443;}
+.sn-upgrade li{color:#4a7f95;}
+.sn-empty{color:#4a7f95;border-style:solid!important;}
+
+/* nicer spacing on mobile */
+@media (max-width:639px){
+  .sn-header-inner{padding:10px 12px;}
+  .sn-main{padding:14px 12px 24px;}
+  .sn-hero-inner{padding:18px;}
+  .sn-profile-card{padding:14px;}
+  .sn-grid-2{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TIPS TICKER -->
+<div id="tipsTicker">
+  <div class="tips-label">
+    <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 1 0 0 18A9 9 0 0 0 12 2z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Mẹo hay
+  </div>
+  <div class="tips-track-wrap">
+    <div class="tips-track" id="tipsTrack"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="sn-header">
+  <div class="sn-header-inner">
+    <div class="sn-logo">
+      <div class="sn-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <h1>Scholarship Navigator</h1>
+        <p>Hướng dẫn học bổng cho học sinh THPT (5 nhóm ngành)</p>
+      </div>
+    </div>
+    <div class="sn-header-controls">
+      <div class="sn-search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="sn-input" id="searchInput" type="text" placeholder="Tìm trường / ngành..." oninput="onSearch(this.value)" />
+      </div>
+      <select class="sn-select" id="sectorSelect" onchange="switchTab(this.value)">
+        <option value="cntt">💻 Công nghệ thông tin</option>
+        <option value="yte">🩺 Y tế</option>
+        <option value="tt">📣 Truyền thông</option>
+        <option value="tc">💰 Tài chính</option>
+        <option value="sp">📘 Sư phạm</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="sn-main">
+
+  <!-- HERO + PROFILE -->
+  <section class="sn-hero-grid">
+    <div class="sn-hero-card">
+      <div class="sn-hero-inner">
+        <div class="sn-hero-top">
+          <div>
+            <p class="sn-hero-label">
+              <svg viewBox="0 0 24 24"><path d="M12 3l1.09 3.26L16.18 7l-3.09 2.26L14.18 13 12 11.27 9.82 13l1.09-3.74L7.82 7l3.09-.74z"/></svg>
+              dành cho học sinh THPT
+            </p>
+            <h2 class="sn-hero-title">Tra cứu & tự kiểm tra điều kiện học bổng theo từng trường</h2>
+            <p class="sn-hero-sub">Website mẫu để giới thiệu phương thức nộp học bổng, điều kiện tham khảo và công cụ nhập thử hồ sơ cho 5 nhóm ngành: CNTT, Y tế, Truyền thông, Tài chính, Sư phạm.</p>
+          </div>
+          <span class="sn-badge-dark">15 trường</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sn-profile-card">
+      <div class="sn-profile-title">Thông tin hồ sơ học sinh</div>
+      <p class="sn-profile-hint">Nhập 1 lần để hệ thống tự đối chiếu cho tất cả trường.</p>
+      <div class="sn-grid-2">
+        <input class="sn-input sn-input-plain" type="number" id="s_gpa" placeholder="GPA" oninput="updateAll()" />
+        <input class="sn-input sn-input-plain" type="number" id="s_thpt" placeholder="THPT" oninput="updateAll()" />
+        <input class="sn-input sn-input-plain" type="number" id="s_dgnl" placeholder="ĐGNL" oninput="updateAll()" />
+        <input class="sn-input sn-input-plain" type="number" id="s_ielts" placeholder="IELTS" oninput="updateAll()" />
+      </div>
+      <div class="sn-grid-2" id="boolBtns">
+        <button class="sn-toggle-btn" data-key="award" onclick="toggleBool('award',this)">Có giải thưởng</button>
+        <button class="sn-toggle-btn" data-key="english" onclick="toggleBool('english',this)">Tiếng Anh tốt</button>
+        <button class="sn-toggle-btn" data-key="activities" onclick="toggleBool('activities',this)">Ngoại khóa mạnh</button>
+        <button class="sn-toggle-btn" data-key="portfolio" onclick="toggleBool('portfolio',this)">Có portfolio</button>
+        <button class="sn-toggle-btn" data-key="essay" onclick="toggleBool('essay',this)">Có bài luận</button>
+        <button class="sn-toggle-btn" data-key="conduct" onclick="toggleBool('conduct',this)">Hạnh kiểm tốt</button>
+      </div>
+      <button class="sn-reset-btn" onclick="resetStudent()">Reset dữ liệu thử</button>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <div class="sn-tabs">
+    <div class="sn-tab-list" id="tabList">
+      <button class="sn-tab-btn active" onclick="switchTab('cntt')" data-tab="cntt">💻 Công nghệ thông tin</button>
+      <button class="sn-tab-btn" onclick="switchTab('yte')" data-tab="yte">🩺 Y tế</button>
+      <button class="sn-tab-btn" onclick="switchTab('tt')" data-tab="tt">📣 Truyền thông</button>
+      <button class="sn-tab-btn" onclick="switchTab('tc')" data-tab="tc">💰 Tài chính</button>
+      <button class="sn-tab-btn" onclick="switchTab('sp')" data-tab="sp">📘 Sư phạm</button>
+    </div>
+
+    <!-- TAB: CNTT -->
+    <div class="sn-tab-panel active" id="panel-cntt">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(6,182,212,.12))">
+        <div class="sn-sector-title">💻 Ngành Công nghệ thông tin</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-cntt"></div>
+    </div>
+
+    <!-- TAB: YTE -->
+    <div class="sn-tab-panel" id="panel-yte">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(34,197,94,.12))">
+        <div class="sn-sector-title">🩺 Ngành Y tế</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-yte"></div>
+    </div>
+
+    <!-- TAB: TT -->
+    <div class="sn-tab-panel" id="panel-tt">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(217,70,239,.12),rgba(236,72,153,.12))">
+        <div class="sn-sector-title">📣 Ngành Truyền thông</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-tt"></div>
+    </div>
+
+    <!-- TAB: TC -->
+    <div class="sn-tab-panel" id="panel-tc">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(234,179,8,.12))">
+        <div class="sn-sector-title">💰 Ngành Tài chính</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-tc"></div>
+    </div>
+
+    <!-- TAB: SP -->
+    <div class="sn-tab-panel" id="panel-sp">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(99,102,241,.12))">
+        <div class="sn-sector-title">📘 Ngành Sư phạm</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-sp"></div>
+    </div>
+  </div>
+
+  <!-- UPGRADE -->
+  <div class="sn-upgrade">
+    <h3>Gợi ý nâng cấp tiếp theo</h3>
+    <ul>
+      <li>Kết nối dữ liệu thật bằng file JSON / Google Sheet để cập nhật điểm chuẩn và deadline từng năm.</li>
+      <li>Thêm cột "Link học bổng chính thức" cho từng trường.</li>
+      <li>Thêm mục FAQ: hồ sơ cần chuẩn bị, timeline nộp, cách viết bài luận.</li>
+      <li>Xuất PDF tư vấn cá nhân từ dữ liệu học sinh đã nhập.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+/* ─────────── SVG icons ─────────── */
+const ICON_CHECK = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#059669;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+const ICON_X = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#f43f5e;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+const ICON_CHECK_BOOL = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#059669;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+const ICON_X_BOOL = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#94a3b8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+const ICON_SCHOOL = `<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
+const ICON_AWARD = `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>`;
+
+/* ─────────── Data ─────────── */
+const scholarshipData = {
+  cntt: [
+    {
+      name:"Đại học Bách khoa - ĐHQG TP.HCM", short:"HCMUT", city:"TP.HCM",
+      scholarshipMethods:["Học bổng thu hút nhân tài / thành tích cao (xét theo hồ sơ)","Học bổng khuyến khích học tập theo kết quả học tập tại trường","Một số chương trình có học bổng riêng theo từng khoa/chương trình"],
+      admissionMethods:["THPT","ĐGNL","Xét tuyển khác theo đề án năm"],
+      requirements:[
+        {id:"gpa",label:"Điểm học bạ lớp 12 (GPA)",type:"number",min:8.5,note:"Mốc tham khảo"},
+        {id:"thpt",label:"Điểm thi THPT (tổ hợp)",type:"number",min:24,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:800,note:"Mốc tham khảo"},
+        {id:"award",label:"Có giải HSG / thành tích nổi bật",type:"boolean"}
+      ],
+      tuitionRange:"Cập nhật theo chương trình",
+      note:"Nên kiểm tra mục học bổng/tài chính của từng chương trình (chuẩn, tiên tiến, OISP...)."
+    },
+    {
+      name:"Đại học Công nghệ Thông tin - ĐHQG TP.HCM", short:"UIT", city:"TP.HCM",
+      scholarshipMethods:["Học bổng khuyến khích học tập theo kết quả học tập","Học bổng tài năng / thành tích học thuật","Học bổng doanh nghiệp, tài trợ"],
+      admissionMethods:["THPT","ĐGNL","Ưu tiên/xét tuyển theo đề án"],
+      requirements:[
+        {id:"gpa",label:"Điểm học bạ lớp 12 (GPA)",type:"number",min:8.2,note:"Mốc tham khảo"},
+        {id:"thpt",label:"Điểm thi THPT (tổ hợp)",type:"number",min:23.5,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:780,note:"Mốc tham khảo"},
+        {id:"award",label:"Có giải HSG / nghiên cứu / olympic",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình đào tạo",
+      note:"Một số học bổng xét theo thành tích sau khi nhập học."
+    },
+    {
+      name:"Đại học FPT", short:"FPTU", city:"TP.HCM/Cần Thơ/...",
+      scholarshipMethods:["Học bổng toàn phần / bán phần (xét hồ sơ, thành tích, điểm thi)","Học bổng tài năng / Global Expert (tùy năm)","Học bổng theo kỳ thi học bổng riêng"],
+      admissionMethods:["Xét học bạ","THPT","ĐGNL","Thi học bổng / phỏng vấn (tùy đợt)"],
+      requirements:[
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.5,note:"Mốc tham khảo"},
+        {id:"thpt",label:"Điểm THPT",type:"number",min:22,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:700,note:"Mốc tham khảo"},
+        {id:"english",label:"IELTS / tiếng Anh tốt",type:"boolean"},
+        {id:"award",label:"Có giải cấp tỉnh/quốc gia",type:"boolean"}
+      ],
+      tuitionRange:"Theo campus/chương trình",
+      note:"Điều kiện học bổng thay đổi theo đợt tuyển sinh."
+    }
+  ],
+  yte: [
+    {
+      name:"Đại học Y Dược TP.HCM", short:"UMP", city:"TP.HCM",
+      scholarshipMethods:["Học bổng khuyến khích học tập theo học kỳ/năm","Học bổng cho sinh viên thành tích cao","Học bổng hỗ trợ từ quỹ/trợ cấp"],
+      admissionMethods:["THPT","Phương thức theo đề án năm"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT (tổ hợp B00)",type:"number",min:25,note:"Mốc tham khảo cao"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.8,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chương trình",
+      note:"Ngành Y thường có mức cạnh tranh rất cao."
+    },
+    {
+      name:"Đại học Y khoa Phạm Ngọc Thạch", short:"PNTU", city:"TP.HCM",
+      scholarshipMethods:["Học bổng khuyến khích học tập","Học bổng tân sinh viên (tùy năm)","Quỹ hỗ trợ sinh viên"],
+      admissionMethods:["THPT","Theo đề án tuyển sinh"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT (B00)",type:"number",min:24.5,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.5,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo chính sách từng năm",
+      note:"Theo dõi thông báo học bổng đầu năm học."
+    },
+    {
+      name:"Đại học Y Dược Cần Thơ", short:"CTUMP", city:"Cần Thơ",
+      scholarshipMethods:["Học bổng theo thành tích học tập","Hỗ trợ theo hoàn cảnh, quỹ sinh viên","Học bổng khuyến khích học kỳ"],
+      admissionMethods:["THPT","Theo đề án tuyển sinh"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT (B00)",type:"number",min:23.5,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.0,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chương trình",
+      note:"Một số học bổng công bố theo từng đợt."
+    }
+  ],
+  tt: [
+    {
+      name:"Đại học KHXH & NV - ĐHQG TP.HCM", short:"USSH", city:"TP.HCM",
+      scholarshipMethods:["Học bổng khuyến khích học tập","Học bổng tài trợ doanh nghiệp / cựu sinh viên","Học bổng theo thành tích đầu vào (tùy khoa/chương trình)"],
+      admissionMethods:["THPT","ĐGNL","Ưu tiên/xét tuyển theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT (tổ hợp phù hợp)",type:"number",min:22,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:700,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.0,note:"Mốc tham khảo"},
+        {id:"portfolio",label:"Có hoạt động/portfolio truyền thông",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình chuẩn/chất lượng cao",
+      note:"Ngành truyền thông có thể ưu tiên hồ sơ hoạt động nổi bật."
+    },
+    {
+      name:"RMIT University Vietnam", short:"RMIT", city:"TP.HCM / Hà Nội",
+      scholarshipMethods:["Opportunity Scholarship","Academic Merit / Achievement Scholarships","Scholarships có hồ sơ riêng và deadline cụ thể"],
+      admissionMethods:["Xét hồ sơ học lực + tiếng Anh","Phỏng vấn / bài luận (tùy học bổng)"],
+      requirements:[
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.5,note:"Mốc tham khảo"},
+        {id:"ielts",label:"IELTS",type:"number",min:6.5,note:"Mốc tham khảo"},
+        {id:"essay",label:"Có bài luận cá nhân",type:"boolean"},
+        {id:"activities",label:"Hoạt động ngoại khóa nổi bật",type:"boolean"}
+      ],
+      tuitionRange:"Học phí cao, học bổng cạnh tranh",
+      note:"Nên chuẩn bị hồ sơ sớm vì có deadline."
+    },
+    {
+      name:"Đại học Văn Lang", short:"VLU", city:"TP.HCM",
+      scholarshipMethods:["Học bổng tuyển sinh theo điểm đầu vào","Học bổng khuyến khích học tập","Học bổng tài năng / hoạt động"],
+      admissionMethods:["THPT","Học bạ","ĐGNL","Phương thức khác theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:20,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.5,note:"Mốc tham khảo"},
+        {id:"portfolio",label:"Có portfolio truyền thông/thiết kế",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chương trình",
+      note:"Nhiều mức học bổng theo từng mốc điểm."
+    }
+  ],
+  tc: [
+    {
+      name:"Đại học Kinh tế TP.HCM", short:"UEH", city:"TP.HCM",
+      scholarshipMethods:["Học bổng tân sinh viên theo thành tích đầu vào","Học bổng khuyến khích học tập","Học bổng doanh nghiệp"],
+      admissionMethods:["THPT","ĐGNL","Phương thức riêng theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:24,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:850,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.2,note:"Mốc tham khảo"},
+        {id:"english",label:"Tiếng Anh tốt / chứng chỉ",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình",
+      note:"Điểm và học bổng thay đổi theo đề án từng năm."
+    },
+    {
+      name:"Đại học Ngoại thương - Cơ sở II TP.HCM", short:"FTU2", city:"TP.HCM",
+      scholarshipMethods:["Học bổng đầu vào / thành tích cao","Học bổng chương trình quốc tế (ví dụ GENIE, tùy điều kiện)","Học bổng nghiên cứu, ngoại khóa"],
+      admissionMethods:["THPT","ĐGNL/đánh giá khác","Xét chứng chỉ quốc tế (tùy năm)"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:25,note:"Mốc tham khảo cao"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:900,note:"Mốc tham khảo"},
+        {id:"ielts",label:"IELTS",type:"number",min:6.5,note:"Lợi thế"},
+        {id:"activities",label:"Hoạt động ngoại khóa/leadership",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình chuẩn/quốc tế",
+      note:"Nên xem kỹ đề án tuyển sinh và học bổng chương trình cụ thể."
+    },
+    {
+      name:"Đại học Ngân hàng TP.HCM", short:"HUB", city:"TP.HCM",
+      scholarshipMethods:["Học bổng tuyển sinh đầu vào","Học bổng khuyến khích học tập","Học bổng tài trợ từ ngân hàng/doanh nghiệp"],
+      admissionMethods:["THPT","ĐGNL","Học bạ / phương thức khác theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:22,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:750,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.8,note:"Mốc tham khảo"},
+        {id:"english",label:"Có chứng chỉ tiếng Anh",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình",
+      note:"Có thể có nhiều đợt xét học bổng tân sinh viên."
+    }
+  ],
+  sp: [
+    {
+      name:"Đại học Sư phạm TP.HCM", short:"HCMUE", city:"TP.HCM",
+      scholarshipMethods:["Miễn/giảm học phí theo chính sách ngành sư phạm","Học bổng khuyến khích học tập","Học bổng hỗ trợ sinh viên sư phạm"],
+      admissionMethods:["THPT","Phương thức theo đề án năm"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:20,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.5,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"},
+        {id:"commitment",label:"Sẵn sàng cam kết theo chính sách sư phạm",type:"boolean"}
+      ],
+      tuitionRange:"Thường có chính sách hỗ trợ học phí sư phạm",
+      note:"Cần đọc kỹ chính sách hỗ trợ và nghĩa vụ sau tốt nghiệp."
+    },
+    {
+      name:"Đại học Cần Thơ", short:"CTU", city:"Cần Thơ",
+      scholarshipMethods:["Học bổng tân sinh viên / thành tích đầu vào","Học bổng khuyến khích học tập","Chính sách hỗ trợ cho một số ngành sư phạm"],
+      admissionMethods:["THPT","Học bạ","Phương thức khác theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:19,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.2,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chính sách",
+      note:"Rất phù hợp để thêm phần tư vấn cho học sinh miền Tây."
+    },
+    {
+      name:"Đại học Đồng Tháp", short:"DThU", city:"Đồng Tháp",
+      scholarshipMethods:["Học bổng khuyến khích học tập","Hỗ trợ sinh viên sư phạm theo chính sách","Quỹ hỗ trợ sinh viên"],
+      admissionMethods:["THPT","Học bạ","Theo đề án tuyển sinh"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:18,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.0,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chính sách sư phạm",
+      note:"Có thể bổ sung mục cơ hội việc làm địa phương."
+    }
+  ]
+};
+
+/* ─────────── Student state ─────────── */
+let student = {
+  gpa:"", thpt:"", dgnl:"", ielts:"",
+  award:false, english:false, conduct:false,
+  activities:false, essay:false, portfolio:false, commitment:false
+};
+
+/* ─────────── Tab logic ─────────── */
+let currentTab = "cntt";
+let currentSearch = "";
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".sn-tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".sn-tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("panel-" + tab).classList.add("active");
+  document.querySelector(`.sn-tab-btn[data-tab="${tab}"]`).classList.add("active");
+  document.getElementById("sectorSelect").value = tab;
+  renderGrid(tab);
+}
+
+function onSearch(val) {
+  currentSearch = val.toLowerCase();
+  renderGrid(currentTab);
+}
+
+/* ─────────── Render a grid ─────────── */
+function renderGrid(tab) {
+  const grid = document.getElementById("grid-" + tab);
+  const unis = scholarshipData[tab].filter(u =>
+    (u.name + " " + u.short).toLowerCase().includes(currentSearch)
+  );
+  if (unis.length === 0) {
+    grid.innerHTML = `<div class="sn-empty" style="grid-column:1/-1">Không tìm thấy trường phù hợp với từ khóa hiện tại.</div>`;
+    return;
+  }
+  grid.innerHTML = unis.map(u => buildCard(u)).join("");
+}
+
+function buildCard(uni) {
+  const { met, total, percent, details } = evaluate(uni.requirements);
+
+  const scholarHtml = uni.scholarshipMethods.map(m => `<li>${m}</li>`).join("");
+  const admitHtml = uni.admissionMethods.map(m => `<span class="sn-badge-ghost">${m}</span>`).join("");
+
+  const reqHtml = uni.requirements.map(req => {
+    if (req.type === "number") {
+      return `<div class="sn-req-number">
+        <label>${req.label}</label>
+        <input class="sn-input sn-input-plain" type="number" data-uni="${uni.short}" data-id="${req.id}"
+          placeholder="Nhập (mốc: ${req.min})" value="${student[req.id]}"
+          oninput="syncStudentField('${req.id}', this.value)" onblur="updateStudentField('${req.id}', this.value)" onchange="updateStudentField('${req.id}', this.value)" />
+        <p class="sn-req-note">${req.note}</p>
+      </div>`;
+    }
+    const active = student[req.id] ? " active" : "";
+    const icon = student[req.id] ? ICON_CHECK_BOOL : ICON_X_BOOL;
+    return `<button class="sn-bool-btn${active}" onclick="toggleStudentBool('${req.id}')">
+      <span>${req.label}</span>${icon}
+    </button>`;
+  }).join("");
+
+  const detailHtml = details.map(d => `
+    <div class="sn-result-item ${d.ok ? "ok" : "fail"}">
+      ${d.ok ? ICON_CHECK : ICON_X}
+      <span>${d.label}</span>
+    </div>`).join("");
+
+  return `<div class="sn-card">
+    <div class="sn-card-header">
+      <div class="sn-card-header-row">
+        <div>
+          <div class="sn-card-title">${uni.name}</div>
+          <div class="sn-badges">
+            <span class="sn-badge-sec">${uni.short}</span>
+            <span class="sn-badge-out">${uni.city}</span>
+          </div>
+        </div>
+        ${ICON_SCHOOL}
+      </div>
+    </div>
+    <div class="sn-card-body">
+      <div>
+        <div class="sn-section-title">${ICON_AWARD} Phương thức học bổng</div>
+        <ul class="sn-list">${scholarHtml}</ul>
+      </div>
+      <div>
+        <div class="sn-section-title">Phương thức xét tuyển / nộp hồ sơ</div>
+        <div class="sn-badges">${admitHtml}</div>
+      </div>
+      <div class="sn-elig-box">
+        <div class="sn-elig-row">
+          <span class="sn-elig-label">Kiểm tra thử độ phù hợp</span>
+          <span class="sn-elig-count">${met}/${total} tiêu chí</span>
+        </div>
+        <div class="sn-progress-track"><div class="sn-progress-fill" style="width:${percent}%"></div></div>
+        <p class="sn-elig-hint">* Đây là đánh giá tham khảo để học sinh tự đối chiếu, không thay thế điều kiện chính thức.</p>
+        <div class="sn-req-grid">${reqHtml}</div>
+        <div class="sn-result-grid">${detailHtml}</div>
+      </div>
+      <div class="sn-note-box">
+        <p><strong>Ghi chú:</strong> ${uni.note}</p>
+        <p><strong>Học phí:</strong> ${uni.tuitionRange}</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─────────── Evaluate ─────────── */
+function evaluate(requirements) {
+  let met = 0;
+  const details = requirements.map(req => {
+    if (req.type === "number") {
+      const val = Number(student[req.id] || 0);
+      const ok = val >= req.min;
+      if (ok) met++;
+      return { ...req, ok };
+    }
+    const ok = Boolean(student[req.id]);
+    if (ok) met++;
+    return { ...req, ok };
+  });
+  const percent = requirements.length ? Math.round(met / requirements.length * 100) : 0;
+  return { met, total: requirements.length, percent, details };
+}
+
+/* ─────────── Student updates ─────────── */
+function normalizeNumberInput(val) {
+  if (val === null || val === undefined) return "";
+  let s = String(val).trim();
+  // Cho phép nhập dấu phẩy kiểu VN, đổi sang dấu chấm để parse
+  s = s.replace(/,/g, '.');
+  // Giữ lại số và 1 dấu chấm thập phân
+  s = s.replace(/[^0-9.]/g, '');
+  const firstDot = s.indexOf('.');
+  if (firstDot !== -1) {
+    s = s.slice(0, firstDot + 1) + s.slice(firstDot + 1).replace(/\./g, '');
+  }
+  return s;
+}
+function syncStudentField(id, val) {
+  const normalized = normalizeNumberInput(val);
+  student[id] = normalized;
+  // Đồng bộ ô hồ sơ phía trên theo thời gian thực nhưng KHÔNG render lại để tránh mất focus khi đang gõ
+  const profileInput = document.getElementById('s_' + id);
+  if (profileInput && document.activeElement !== profileInput) profileInput.value = normalized;
+  // Đồng bộ các ô khác cùng id (trừ ô đang gõ)
+  document.querySelectorAll(`input[data-id="${id}"]`).forEach(el => {
+    if (el !== document.activeElement) el.value = normalized;
+  });
+}
+
+function updateStudentField(id, val) {
+  const normalized = normalizeNumberInput(val);
+  student[id] = normalized;
+  // Update all other number inputs with same id
+  document.querySelectorAll(`input[data-id="${id}"]`).forEach(el => { el.value = normalized; });
+  // Also sync profile inputs
+  const profileInput = document.getElementById("s_" + id);
+  if (profileInput) profileInput.value = normalized;
+  renderGrid(currentTab);
+}
+
+function updateAll() {
+  student.gpa = normalizeNumberInput(document.getElementById("s_gpa").value);
+  document.getElementById("s_gpa").value = student.gpa;
+  student.thpt = normalizeNumberInput(document.getElementById("s_thpt").value);
+  document.getElementById("s_thpt").value = student.thpt;
+  student.dgnl = normalizeNumberInput(document.getElementById("s_dgnl").value);
+  document.getElementById("s_dgnl").value = student.dgnl;
+  student.ielts = normalizeNumberInput(document.getElementById("s_ielts").value);
+  document.getElementById("s_ielts").value = student.ielts;
+  renderGrid(currentTab);
+}
+
+function toggleBool(key, btn) {
+  student[key] = !student[key];
+  btn.classList.toggle("active", student[key]);
+  renderGrid(currentTab);
+}
+
+function toggleStudentBool(key) {
+  student[key] = !student[key];
+  // Sync profile toggle buttons
+  document.querySelectorAll(`.sn-toggle-btn[data-key="${key}"]`).forEach(b => {
+    b.classList.toggle("active", student[key]);
+  });
+  renderGrid(currentTab);
+}
+
+function resetStudent() {
+  student = { gpa:"", thpt:"", dgnl:"", ielts:"", award:false, english:false, conduct:false, activities:false, essay:false, portfolio:false, commitment:false };
+  ["gpa","thpt","dgnl","ielts"].forEach(k => { document.getElementById("s_"+k).value = ""; });
+  document.querySelectorAll(".sn-toggle-btn").forEach(b => b.classList.remove("active"));
+  renderGrid(currentTab);
+}
+
+/* ─────────── Init ─────────── */
+Object.keys(scholarshipData).forEach(tab => renderGrid(tab));
+
+/* ─────────── Tips Ticker ─────────── */
+const TIPS = [
+  {n:1,t:"Đừng đợi đến lớp 12 mới nghĩ về học bổng. Ngay từ lớp 10, hãy xác định mình muốn học ngành gì để xây dựng hồ sơ phù hợp."},
+  {n:2,t:"Đọc thật kỹ tiêu chí học bổng trước khi nộp. Nếu đáp ứng 60–70% nhưng phần còn lại là thế mạnh đặc biệt, bạn vẫn nên thử."},
+  {n:3,t:"Tạo bảng Excel theo dõi học bổng gồm deadline, yêu cầu và trạng thái nộp để không bỏ sót cơ hội."},
+  {n:4,t:"Đừng chỉ nhìn vào giá trị tiền thưởng. Hãy xem học bổng có hỗ trợ mạng lưới, mentor hoặc cơ hội thực tập không."},
+  {n:5,t:"Chọn 1–2 lĩnh vực bạn thật sự nổi bật thay vì tham gia mọi hoạt động. Hội đồng thích hồ sơ có định hướng rõ ràng."},
+  {n:6,t:"Tìm hiểu những người từng nhận học bổng đó. Phân tích điểm chung về thành tích hoặc hoạt động của họ."},
+  {n:7,t:"Luôn chuẩn bị phương án B và C. Không nên đặt toàn bộ hy vọng vào một học bổng duy nhất."},
+  {n:8,t:"Đừng tự đánh giá thấp bản thân vì thấy người khác 'giỏi hơn'. Hồ sơ học bổng là sự phù hợp, không phải cuộc thi hoàn hảo."},
+  {n:9,t:"Xây dựng 'câu chuyện cá nhân' xuyên suốt từ lớp 10. Mọi hoạt động và thành tích nên hỗ trợ cho câu chuyện đó."},
+  {n:10,t:"Hãy nghĩ dài hạn: học bổng là một phần trong hành trình nghề nghiệp, không phải đích đến cuối cùng."},
+  {n:11,t:"Giữ GPA ổn định qua các năm thay vì chỉ tăng mạnh ở lớp 12. Hội đồng đánh giá cao sự bền bỉ."},
+  {n:12,t:"Nếu có môn yếu, hãy cải thiện dần thay vì bỏ qua. Sự tiến bộ thể hiện tinh thần học tập tích cực."},
+  {n:13,t:"Nếu học ngành Y, ưu tiên đầu tư Sinh và Hóa. Nếu học IT, chú trọng Toán và Tin học."},
+  {n:14,t:"Đừng học chỉ để lấy điểm cao. Hãy cố hiểu bản chất vì điều đó giúp bạn trả lời phỏng vấn tốt hơn."},
+  {n:15,t:"Tham gia kỳ thi học sinh giỏi nếu có cơ hội. Dù không đạt giải cao, trải nghiệm vẫn có giá trị trong hồ sơ."},
+  {n:16,t:"Bắt đầu luyện IELTS sớm nếu định xin học bổng yêu cầu tiếng Anh. Học gấp rút năm lớp 12 thường rất áp lực."},
+  {n:17,t:"Hỏi thầy cô cách cải thiện bài kiểm tra thay vì chỉ xem điểm. Việc này giúp bạn tiến bộ thực sự."},
+  {n:18,t:"Tránh để học kỳ cuối tụt điểm vì chủ quan. Sự giảm sút đột ngột có thể gây ấn tượng không tốt."},
+  {n:19,t:"Tham gia các khóa học online liên quan đến ngành dự định học. Điều này cho thấy bạn có động lực tự học."},
+  {n:20,t:"Lưu giữ bảng điểm và giấy khen cẩn thận từ sớm. Khi cần gấp, bạn sẽ không bị động."},
+  {n:21,t:"Chọn hoạt động bạn thật sự quan tâm thay vì chỉ vì 'đẹp hồ sơ'. Khi yêu thích, bạn sẽ đóng góp nhiều hơn."},
+  {n:22,t:"Nếu tham gia CLB, hãy cố giữ vai trò cụ thể như trưởng ban truyền thông, thay vì chỉ là thành viên."},
+  {n:23,t:"Tham gia tình nguyện dài hạn thay vì sự kiện ngắn ngày. Tính bền vững thể hiện cam kết của bạn."},
+  {n:24,t:"Ghi lại số liệu cụ thể về đóng góp. Ví dụ: 'Gây quỹ được 10 triệu đồng cho 50 học sinh'."},
+  {n:25,t:"Làm một dự án cá nhân nhỏ liên quan đến ngành học. Ví dụ: viết blog về kinh tế nếu muốn học Kinh tế."},
+  {n:26,t:"Học cách làm việc nhóm hiệu quả. Kỹ năng này thường được hỏi trong phỏng vấn học bổng."},
+  {n:27,t:"Đừng tham gia quá nhiều CLB cùng lúc. Bạn dễ bị quá tải và không nổi bật ở đâu cả."},
+  {n:28,t:"Xin giấy xác nhận từ người phụ trách hoạt động để tăng tính tin cậy cho hồ sơ."},
+  {n:29,t:"Tham gia các cuộc thi sáng tạo hoặc nghiên cứu nhỏ. Dù không giải cao, bạn vẫn có câu chuyện để kể."},
+  {n:30,t:"Sau mỗi hoạt động, tự hỏi: 'Mình đã học được gì?'. Câu trả lời đó có thể dùng trong bài luận."},
+  {n:31,t:"Trả lời đúng trọng tâm câu hỏi luận thay vì kể quá nhiều chi tiết không liên quan."},
+  {n:32,t:"Bắt đầu bài luận bằng trải nghiệm thật có ý nghĩa. Câu chuyện cụ thể giúp bài viết đáng nhớ hơn."},
+  {n:33,t:"Tránh câu mở đầu quá sáo rỗng như 'Từ nhỏ tôi đã mơ ước...'. Hãy bắt đầu bằng hành động hoặc sự kiện cụ thể."},
+  {n:34,t:"Thể hiện sự trưởng thành sau khó khăn. Đừng chỉ kể khó khăn, hãy nói bạn đã vượt qua thế nào."},
+  {n:35,t:"Kết nối ngành học bạn chọn với trải nghiệm cá nhân. Điều này tạo sự logic và thuyết phục."},
+  {n:36,t:"Nhờ ít nhất hai người góp ý bài viết. Người ngoài thường nhìn ra lỗi bạn không thấy."},
+  {n:37,t:"Sau khi hoàn thành bài luận, hãy cắt bớt 10% số từ. Bài luận ngắn gọn thường mạnh hơn."},
+  {n:38,t:"Không lặp lại nguyên văn thông tin trong CV. Bài luận nên bổ sung góc nhìn sâu hơn."},
+  {n:39,t:"Đọc bài luận thành tiếng để kiểm tra độ mượt. Nếu bạn thấy khó đọc, người chấm cũng sẽ thấy vậy."},
+  {n:40,t:"Kết thúc bài bằng định hướng tương lai rõ ràng. Hội đồng muốn biết bạn sẽ dùng học bổng như thế nào."},
+  {n:41,t:"CV nên gói gọn trong 1 trang A4. Người chấm thường chỉ dành vài phút cho mỗi hồ sơ."},
+  {n:42,t:"Sắp xếp thành tích theo thứ tự liên quan đến học bổng đó. Đừng để thông tin quan trọng nằm cuối trang."},
+  {n:43,t:"Dùng động từ mạnh như 'Lãnh đạo', 'Tổ chức', 'Xây dựng'. Tránh viết thụ động như 'Tham gia'."},
+  {n:44,t:"Không đưa thông tin không liên quan vào CV. Chỉ giữ những nội dung hỗ trợ cho hồ sơ."},
+  {n:45,t:"Lưu file CV dưới dạng PDF trước khi nộp để tránh lỗi định dạng khi mở trên máy khác."},
+  {n:46,t:"Đặt tên file rõ ràng: HoTen_CV_HocBongX.pdf. Điều này thể hiện sự chuyên nghiệp."},
+  {n:47,t:"Xin thư giới thiệu sớm ít nhất 1 tháng. Thầy cô cũng cần thời gian để viết tốt cho bạn."},
+  {n:48,t:"Cung cấp cho người viết thư giới thiệu thông tin về thành tích của bạn để thư cụ thể và mạnh mẽ hơn."},
+  {n:49,t:"Kiểm tra kỹ mọi thông tin cá nhân trước khi nộp. Sai email có thể khiến bạn mất cơ hội."},
+  {n:50,t:"Sau khi nộp hồ sơ, hãy gửi email cảm ơn ngắn gọn nếu phù hợp. Sự lịch sự luôn tạo ấn tượng tốt."},
+  {n:51,t:"Tìm hiểu kỹ về trường và chương trình trước buổi phỏng vấn. Khi bạn nhắc đến thông tin cụ thể, hội đồng sẽ thấy bạn thật sự quan tâm."},
+  {n:52,t:"Chuẩn bị câu trả lời cho 'Vì sao chúng tôi nên chọn bạn?'. Đưa ra dẫn chứng thay vì chỉ nói bạn chăm chỉ."},
+  {n:53,t:"Luyện tập trả lời trước gương hoặc quay video. Bạn sẽ nhận ra thói quen nói nhanh hoặc lặp từ."},
+  {n:54,t:"Chuẩn bị ví dụ cụ thể cho mỗi kỹ năng bạn đề cập. Nếu nói có khả năng lãnh đạo, hãy kể tình huống cụ thể."},
+  {n:55,t:"Ăn mặc gọn gàng và lịch sự khi phỏng vấn. Ấn tượng ban đầu rất quan trọng."},
+  {n:56,t:"Đến sớm ít nhất 10–15 phút nếu phỏng vấn trực tiếp. Nếu online, kiểm tra mạng và thiết bị trước 30 phút."},
+  {n:57,t:"Nhìn vào camera khi phỏng vấn online thay vì nhìn xuống màn hình để tạo cảm giác giao tiếp trực tiếp."},
+  {n:58,t:"Khi không hiểu câu hỏi, lịch sự xin người phỏng vấn nhắc lại. Đừng trả lời vội vàng khi chưa rõ ý."},
+  {n:59,t:"Tránh trả lời quá dài dòng. Hãy nói đủ ý trong 1–2 phút cho mỗi câu hỏi."},
+  {n:60,t:"Chuẩn bị một câu hỏi để hỏi lại hội đồng. Điều này thể hiện bạn chủ động và quan tâm."},
+  {n:61,t:"Sử dụng email có tên nghiêm túc, tránh biệt danh. Email là một phần hình ảnh chuyên nghiệp."},
+  {n:62,t:"Khi gửi email, luôn có tiêu đề rõ ràng như 'Hồ sơ học bổng – Nguyễn Văn A'."},
+  {n:63,t:"Mở đầu email bằng lời chào lịch sự. Tránh viết ngắn gọn kiểu tin nhắn mạng xã hội."},
+  {n:64,t:"Kiểm tra lỗi chính tả trước khi bấm gửi. Một lỗi nhỏ có thể làm giảm sự chuyên nghiệp."},
+  {n:65,t:"Nếu chưa nhận phản hồi sau 1–2 tuần, bạn có thể gửi email nhắc nhẹ nhàng."},
+  {n:66,t:"Sau phỏng vấn, gửi email cảm ơn trong vòng 24 giờ. Nội dung nên ngắn gọn và chân thành."},
+  {n:67,t:"Không gửi email vào khung giờ quá muộn. Thời điểm gửi cũng ảnh hưởng đến ấn tượng."},
+  {n:68,t:"Tránh dùng emoji hoặc ngôn ngữ quá thân mật khi giao tiếp chính thức."},
+  {n:69,t:"Khi đính kèm file email, kiểm tra lại xem đã đúng file chưa. Sai sót nhỏ có thể gây bất lợi lớn."},
+  {n:70,t:"Lưu lại toàn bộ email trao đổi để phòng trường hợp cần tra cứu lại thông tin."},
+  {n:71,t:"Tạo một folder riêng trên máy để lưu tất cả giấy tờ học bổng để không mất thời gian tìm khi cần gấp."},
+  {n:72,t:"Cập nhật CV mỗi 3–6 tháng. Đừng đợi đến khi cần nộp mới bắt đầu chỉnh sửa."},
+  {n:73,t:"Ghi lại các thành tích ngay khi đạt được. Sau vài năm, bạn có thể quên chi tiết quan trọng."},
+  {n:74,t:"Lưu bản scan công chứng các giấy tờ cần thiết để chủ động khi cần nộp online."},
+  {n:75,t:"Xây dựng hình ảnh cá nhân tích cực trên mạng xã hội. Hội đồng có thể tìm kiếm tên bạn."},
+  {n:76,t:"Xóa hoặc ẩn các nội dung không phù hợp trên mạng xã hội. Hình ảnh nên nhất quán và tích cực."},
+  {n:77,t:"Nếu có thể, tạo portfolio online đơn giản. Đặc biệt hữu ích với ngành nghệ thuật hoặc công nghệ."},
+  {n:78,t:"Ghi rõ vai trò và kết quả cụ thể trong từng hoạt động. Ví dụ: 'Phó nhóm 6 người, hoàn thành dự án trước hạn 2 tuần'."},
+  {n:79,t:"Thường xuyên tự đánh giá điểm mạnh và điểm yếu để điều chỉnh kế hoạch phát triển."},
+  {n:80,t:"Xây dựng mối quan hệ tốt với thầy cô. Họ có thể là người viết thư giới thiệu quan trọng."},
+  {n:81,t:"Đừng xem thất bại là dấu chấm hết. Mỗi lần trượt học bổng là một lần hiểu rõ hơn cách cải thiện hồ sơ."},
+  {n:82,t:"Sau mỗi lần nộp hồ sơ, tự đánh giá lại điểm chưa tốt. Viết ra cụ thể để rút kinh nghiệm."},
+  {n:83,t:"Tập trung vào sự tiến bộ của bản thân thay vì so sánh với người khác. Mỗi người có hành trình khác nhau."},
+  {n:84,t:"Học cách quản lý stress trong giai đoạn nộp hồ sơ. Áp lực quá lớn ảnh hưởng đến chất lượng bài viết."},
+  {n:85,t:"Đặt mục tiêu nhỏ theo từng tháng. Ví dụ: tháng này hoàn thành IELTS, tháng sau hoàn thành bài luận."},
+  {n:86,t:"Tìm một người bạn cùng mục tiêu săn học bổng. Hai người có thể hỗ trợ và nhắc nhở nhau."},
+  {n:87,t:"Đọc sách hoặc xem video về kỹ năng phát triển bản thân để trưởng thành hơn trong bài luận."},
+  {n:88,t:"Chủ động tìm cơ hội thay vì chờ thông tin đến với mình. Theo dõi website và fanpage của các trường thường xuyên."},
+  {n:89,t:"Không để một điểm yếu nhỏ làm bạn mất tự tin. Hãy tìm cách bù đắp bằng thế mạnh khác."},
+  {n:90,t:"Luôn tự hỏi: 'Mình có thể làm gì tốt hơn hôm nay?'. Tư duy này giúp bạn tiến bộ liên tục."},
+  {n:91,t:"Khi nộp nhiều học bổng, đừng dùng một bài luận giống hệt nhau. Hãy điều chỉnh cho phù hợp từng chương trình."},
+  {n:92,t:"Phân tích tiêu chí chấm điểm nếu trường công bố. Đầu tư nhiều hơn vào phần có trọng số cao."},
+  {n:93,t:"Trong vòng phỏng vấn nhóm, hãy thể hiện khả năng hợp tác thay vì cố nổi bật quá mức."},
+  {n:94,t:"Chuẩn bị câu chuyện ngắn về một thất bại của bạn. Cách bạn vượt qua thất bại thường gây ấn tượng mạnh."},
+  {n:95,t:"Tập luyện nói về mục tiêu nghề nghiệp một cách rõ ràng và logic để trả lời tự tin hơn."},
+  {n:96,t:"Đọc kỹ điều kiện duy trì học bổng sau khi trúng tuyển. Bạn cần đảm bảo đáp ứng lâu dài."},
+  {n:97,t:"Đừng nộp hồ sơ khi chưa hoàn thiện chỉ vì sợ trễ hạn. Hồ sơ chỉn chu quan trọng hơn nộp vội."},
+  {n:98,t:"Nếu được yêu cầu video giới thiệu, chuẩn bị kịch bản trước. Video tự nhiên nhưng có chuẩn bị sẽ chuyên nghiệp hơn."},
+  {n:99,t:"Giữ thái độ khiêm tốn trong mọi phần thể hiện bản thân. Tự tin khác với khoe khoang."},
+  {n:100,t:"Luôn nhớ rằng học bổng là sự đầu tư của người khác vào bạn. Hãy cho họ thấy bạn xứng đáng với sự tin tưởng đó."}
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildTicker(tips) {
+  const track = document.getElementById('tipsTrack');
+  if (!track) return;
+  // Duplicate for seamless loop
+  const items = [...tips, ...tips].map(t =>
+    `<span class="tip-item"><span class="tip-num">${t.n}</span>${t.t}</span><span class="tip-sep">✦</span>`
+  ).join('');
+  track.innerHTML = items;
+  // Adjust animation duration based on content width
+  const totalWidth = track.scrollWidth;
+  const speed = Math.max(80, Math.round(totalWidth / 80)); // ~80px per sec
+  track.style.animationDuration = speed + 's';
+}
+
+// Initial render with shuffled tips
+buildTicker(shuffle(TIPS));
+
+// Re-shuffle every 10 minutes
+setInterval(() => buildTicker(shuffle(TIPS)), 10 * 60 * 1000);
+</script>
+</body>
+</html>
